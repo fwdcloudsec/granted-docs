@@ -100,13 +100,16 @@ In order to use Granted you'll need to install it on your system.
     curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
     curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
 
-    # 1. verify the signature on the checksums
+    # verify the signature on the checksums
     gpg --verify checksums.txt.sig checksums.txt
 
-    # 2. verify the download against the checksums
+    # verify the download against the checksums
     shasum -a 256 -c checksums.txt --ignore-missing
+    ```
 
-    # 3. install, owned by root
+    Once verified, install:
+
+    ```bash
     sudo tar -zxf ./granted_0.40.0_darwin_x86_64.tar.gz --no-same-owner -C /usr/local/bin/
     sudo ln -s /usr/local/bin/granted /usr/local/bin/assumego
     ```
@@ -118,13 +121,16 @@ In order to use Granted you'll need to install it on your system.
     curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
     curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
 
-    # 1. verify the signature on the checksums
+    # verify the signature on the checksums
     gpg --verify checksums.txt.sig checksums.txt
 
-    # 2. verify the download against the checksums
+    # verify the download against the checksums
     shasum -a 256 -c checksums.txt --ignore-missing
+    ```
 
-    # 3. install, owned by root
+    Once verified, install:
+
+    ```bash
     sudo tar -zxf ./granted_0.40.0_darwin_arm64.tar.gz --no-same-owner -C /usr/local/bin/
     sudo ln -s /usr/local/bin/granted /usr/local/bin/assumego
     ```
@@ -216,13 +222,16 @@ In order to use Granted you'll need to install it on your system.
         curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
         curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
 
-        # 1. verify the signature on the checksums
+        # verify the signature on the checksums
         gpg --verify checksums.txt.sig checksums.txt
 
-        # 2. verify the download against the checksums
+        # verify the download against the checksums
         shasum -a 256 -c checksums.txt --ignore-missing
+        ```
 
-        # 3. install, owned by root
+        Once verified, install:
+
+        ```bash
         sudo tar -zxf ./granted_0.40.0_linux_x86_64.tar.gz --no-same-owner -C /usr/local/bin/
         ```
 
@@ -234,13 +243,16 @@ In order to use Granted you'll need to install it on your system.
         curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
         curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
 
-        # 1. verify the signature on the checksums
+        # verify the signature on the checksums
         gpg --verify checksums.txt.sig checksums.txt
 
-        # 2. verify the download against the checksums
+        # verify the download against the checksums
         shasum -a 256 -c checksums.txt --ignore-missing
+        ```
 
-        # 3. install, owned by root
+        Once verified, install:
+
+        ```bash
         sudo tar -zxf ./granted_0.40.0_linux_arm64.tar.gz --no-same-owner -C /usr/local/bin/
         ```
 
@@ -252,13 +264,16 @@ In order to use Granted you'll need to install it on your system.
         curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
         curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
 
-        # 1. verify the signature on the checksums
+        # verify the signature on the checksums
         gpg --verify checksums.txt.sig checksums.txt
 
-        # 2. verify the download against the checksums
+        # verify the download against the checksums
         shasum -a 256 -c checksums.txt --ignore-missing
+        ```
 
-        # 3. install, owned by root
+        Once verified, install:
+
+        ```bash
         sudo tar -zxf ./granted_0.40.0_linux_i386.tar.gz --no-same-owner -C /usr/local/bin/
         ```
 
