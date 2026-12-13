@@ -81,22 +81,52 @@ In order to use Granted you'll need to install it on your system.
     There is also an unofficial `granted` formula in [homebrew-core](https://formulae.brew.sh/formula/granted), which is what a plain `brew install granted` (without the tap) installs. That formula is maintained by the Homebrew maintainers rather than the Granted team and may lag behind our releases, so we recommend installing from the `fwdcloudsec/granted` tap as shown above.
 
     ### Manual install
+    Before installing, import our [release signing key](/security#pgp-public-key) so you can verify the download.
+
+    ```bash
+    curl -fLO https://docs.granted.dev/key.asc
+    gpg --show-keys key.asc
+    gpg --import key.asc
+    ```
+
+    Then download, verify and install the release for your architecture:
+
     Select the steps which match your system architecture. You can find your architecture by running `uname -m` from a terminal window.
 
     #### For Intel (x86_64 architecture):
 
     ```bash
-    curl -OL https://releases.granted.dev/granted/v0.40.0/granted_0.40.0_darwin_x86_64.tar.gz
-    sudo tar -zxvf ./granted_0.40.0_darwin_x86_64.tar.gz -C /usr/local/bin/
-    ln -s /usr/local/bin/granted /usr/local/bin/assumego
+    curl -fLO https://releases.granted.dev/granted/v0.40.0/granted_0.40.0_darwin_x86_64.tar.gz
+    curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
+    curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
+
+    # 1. verify the signature on the checksums
+    gpg --verify checksums.txt.sig checksums.txt
+
+    # 2. verify the download against the checksums
+    shasum -a 256 -c checksums.txt --ignore-missing
+
+    # 3. install, owned by root
+    sudo tar -zxf ./granted_0.40.0_darwin_x86_64.tar.gz --no-same-owner -C /usr/local/bin/
+    sudo ln -s /usr/local/bin/granted /usr/local/bin/assumego
     ```
 
     #### For ARM (arm64 architecture):
 
     ```bash
-    curl -OL https://releases.granted.dev/granted/v0.40.0/granted_0.40.0_darwin_arm64.tar.gz
-    sudo tar -zxvf ./granted_0.40.0_darwin_arm64.tar.gz -C /usr/local/bin/
-    ln -s /usr/local/bin/granted /usr/local/bin/assumego
+    curl -fLO https://releases.granted.dev/granted/v0.40.0/granted_0.40.0_darwin_arm64.tar.gz
+    curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
+    curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
+
+    # 1. verify the signature on the checksums
+    gpg --verify checksums.txt.sig checksums.txt
+
+    # 2. verify the download against the checksums
+    shasum -a 256 -c checksums.txt --ignore-missing
+
+    # 3. install, owned by root
+    sudo tar -zxf ./granted_0.40.0_darwin_arm64.tar.gz --no-same-owner -C /usr/local/bin/
+    sudo ln -s /usr/local/bin/granted /usr/local/bin/assumego
     ```
 
     ## Reverting to an older version of Granted
@@ -115,7 +145,7 @@ In order to use Granted you'll need to install it on your system.
 
     ```bash
     curl -OL https://releases.granted.dev/granted/v0.40.0/granted_0.40.0_darwin_x86_64.tar.gz
-    sudo tar -zxvf ./granted_0.40.0_darwin_x86_64.tar.gz -C /usr/local/bin/
+    sudo tar -zxf ./granted_0.40.0_darwin_x86_64.tar.gz -C /usr/local/bin/
     ln -s /usr/local/bin/granted /usr/local/bin/assumego
     ```
 
@@ -123,7 +153,7 @@ In order to use Granted you'll need to install it on your system.
 
     ```bash
     curl -OL https://releases.granted.dev/granted/v0.40.0/granted_0.40.0_darwin_arm64.tar.gz
-    sudo tar -zxvf ./granted_0.40.0_darwin_arm64.tar.gz -C /usr/local/bin/
+    sudo tar -zxf ./granted_0.40.0_darwin_arm64.tar.gz -C /usr/local/bin/
     ln -s /usr/local/bin/granted /usr/local/bin/assumego
     ```
 
@@ -157,6 +187,16 @@ In order to use Granted you'll need to install it on your system.
   </TabItem>
 
   <TabItem label="Linux (Manual)">
+    Before installing, import our [release signing key](/security#pgp-public-key) so you can verify the download.
+
+    ```bash
+    curl -fLO https://docs.granted.dev/key.asc
+    gpg --show-keys key.asc
+    gpg --import key.asc
+    ```
+
+    Then download, verify and install the release for your architecture:
+
     Select the steps which match your system architecture. You can find your architecture by running `uname -m` from a terminal window.
 
     <Tabs
@@ -172,24 +212,54 @@ In order to use Granted you'll need to install it on your system.
       <TabItem label="x86_64">
 
         ```bash
-        curl -OL releases.granted.dev/granted/v0.40.0/granted_0.40.0_linux_x86_64.tar.gz
-        sudo tar -zxvf ./granted_0.40.0_linux_x86_64.tar.gz -C /usr/local/bin/
+        curl -fLO https://releases.granted.dev/granted/v0.40.0/granted_0.40.0_linux_x86_64.tar.gz
+        curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
+        curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
+
+        # 1. verify the signature on the checksums
+        gpg --verify checksums.txt.sig checksums.txt
+
+        # 2. verify the download against the checksums
+        shasum -a 256 -c checksums.txt --ignore-missing
+
+        # 3. install, owned by root
+        sudo tar -zxf ./granted_0.40.0_linux_x86_64.tar.gz --no-same-owner -C /usr/local/bin/
         ```
 
       </TabItem>
       <TabItem label="arm64">
 
         ```bash
-        curl -OL releases.granted.dev/granted/v0.40.0/granted_0.40.0_linux_arm64.tar.gz
-        sudo tar -zxvf ./granted_0.40.0_linux_arm64.tar.gz -C /usr/local/bin/
+        curl -fLO https://releases.granted.dev/granted/v0.40.0/granted_0.40.0_linux_arm64.tar.gz
+        curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
+        curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
+
+        # 1. verify the signature on the checksums
+        gpg --verify checksums.txt.sig checksums.txt
+
+        # 2. verify the download against the checksums
+        shasum -a 256 -c checksums.txt --ignore-missing
+
+        # 3. install, owned by root
+        sudo tar -zxf ./granted_0.40.0_linux_arm64.tar.gz --no-same-owner -C /usr/local/bin/
         ```
 
       </TabItem>
       <TabItem label="i386">
 
         ```bash
-        curl -OL releases.granted.dev/granted/v0.40.0/granted_0.40.0_linux_i386.tar.gz
-        sudo tar -zxvf ./granted_0.40.0_linux_i386.tar.gz -C /usr/local/bin/
+        curl -fLO https://releases.granted.dev/granted/v0.40.0/granted_0.40.0_linux_i386.tar.gz
+        curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
+        curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
+
+        # 1. verify the signature on the checksums
+        gpg --verify checksums.txt.sig checksums.txt
+
+        # 2. verify the download against the checksums
+        shasum -a 256 -c checksums.txt --ignore-missing
+
+        # 3. install, owned by root
+        sudo tar -zxf ./granted_0.40.0_linux_i386.tar.gz --no-same-owner -C /usr/local/bin/
         ```
 
       </TabItem>

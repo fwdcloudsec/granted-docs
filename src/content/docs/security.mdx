@@ -19,32 +19,34 @@ Granted binaries are signed with our [GPG key](#pgp-public-key). You can verify 
 </Aside>
 
 <Aside>
-  The process below will use `v0.38.0` as the version of Granted. Ensure you
-  change version references to `v0.38.0` to the version of Granted you wish to
-  verify when following this process.
+  The process below will use `v0.40.0` as the version of Granted. Ensure you
+  change version references to `v0.40.0` to the version of Granted you wish to
+  verify when following this process. Releases before v0.39.0 are signed with
+  the [legacy release signing key](#legacy-release-signing-key).
 </Aside>
 
-Prior to verifying a release you must import our [GPG key](#pgp-public-key)
+Prior to verifying a release you must import our [GPG key](#pgp-public-key).
 
-```
-# get the key from Keybase, GitHub, or https://docs.granted.dev/security, and save it as granted.asc.
-gpg import granted.asc
+```bash
+curl -fLO https://docs.granted.dev/key.asc
+gpg --show-keys key.asc
+gpg --import key.asc
 ```
 
 1. Download the Granted release artifact you wish to verify (we will use the Linux `x86_64` version as an example):
 
    ```
-   curl -OL releases.granted.dev/granted/v0.38.0/granted_0.38.0_linux_x86_64.tar.gz
+   curl -fLO https://releases.granted.dev/granted/v0.40.0/granted_0.40.0_linux_x86_64.tar.gz
    ```
 
 2. Download the checksums for the release:
    ```bash
-   curl -OL releases.granted.dev/granted/v0.38.0/checksums.txt
+   curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt
    ```
 3. Download the signature file:
 
    ```bash
-   curl -OL releases.granted.dev/granted/v0.38.0/checksums.txt.sig
+   curl -fLO https://releases.granted.dev/granted/v0.40.0/checksums.txt.sig
 
    ```
 
@@ -57,12 +59,12 @@ gpg import granted.asc
    You should see an output similar to the below:
 
    ```
-   granted_0.38.0_linux_x86_64.tar.gz: OK
+   granted_0.40.0_linux_x86_64.tar.gz: OK
    ```
 
 5. Verify the integrity and authenticity of the checksums:
    ```
-   gpg --verify ./checksums.txt.sig
+   gpg --verify checksums.txt.sig checksums.txt
    ```
 
 ## macOS code signing
@@ -98,7 +100,7 @@ If you would like to report a vulnerability in Granted, please email granted-sup
 
 ## PGP Public Key
 
-Our release signing PGP public key has fingerprint `59AD 05A4 DA73 FD45 BABB 0D14 236F B5E3 8552 8EB4`. A copy of the public key is included below.
+Our release signing PGP public key has fingerprint `59AD 05A4 DA73 FD45 BABB 0D14 236F B5E3 8552 8EB4`. It can be downloaded from [`https://docs.granted.dev/key.asc`](/key.asc), and a copy is included below.
 
 ```
 -----BEGIN PGP PUBLIC KEY BLOCK-----
